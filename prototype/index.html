@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Чистый процент — прототип</title>
+<style>
+:root{--ink:#1d2433;--muted:#667085;--line:#e3e7ee;--bg:#f6f7fb;--brand:#14794f;--brand2:#e8f5ee;--warn:#b54708;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:15px}
+a{color:var(--brand);text-decoration:none}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.top{display:flex;align-items:center;gap:28px;height:64px}
+.logo{font-weight:800;font-size:20px;color:var(--ink)}
+.logo span{color:var(--brand)}
+nav a{color:var(--ink);margin-right:18px;font-size:14px}
+nav a.active{color:var(--brand);font-weight:600}
+.spacer{flex:1}
+.btn{display:inline-block;border:0;border-radius:8px;padding:10px 16px;background:var(--brand);color:#fff;font-weight:600;cursor:pointer;font-size:14px}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+.page{display:none;padding:28px 0 40px}
+.page.on{display:block}
+h1{font-size:30px;margin:0 0 8px}
+h2{font-size:20px;margin:0 0 14px}
+.sub{color:var(--muted);margin:0 0 22px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.field input,.field select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px}
+.row{display:flex;gap:12px}
+.row>*{flex:1}
+.check{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:10px}
+.res{background:var(--brand2);border-radius:10px;padding:16px}
+.res b{font-size:24px}
+.kv{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #cfe5d8;font-size:14px}
+.kv:last-child{border:0}
+.tag{display:inline-block;font-size:12px;padding:3px 8px;border-radius:20px;background:#eef1f6;color:#344054;margin-right:6px}
+.tag.g{background:var(--brand2);color:var(--brand)}
+.offer{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr auto;gap:12px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.offer:last-child{border:0}
+.bank{font-weight:600}
+.small{font-size:12px;color:var(--muted)}
+.num{font-size:18px;font-weight:700}
+.filters{display:grid;grid-template-columns:260px 1fr;gap:20px}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+table.cmp{width:100%;border-collapse:collapse;font-size:14px}
+table.cmp td,table.cmp th{border-bottom:1px solid var(--line);padding:10px;text-align:left}
+table.cmp th{background:#fafbfc}
+.steps{display:flex;gap:10px;margin:18px 0}
+.steps div{flex:1;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:14px}
+.steps b{display:block;color:var(--brand);font-size:22px}
+footer{border-top:1px solid var(--line);background:#fff;padding:18px 0;color:var(--muted);font-size:12px}
+.badge{position:fixed;right:12px;bottom:12px;background:#111;color:#fff;font-size:11px;padding:4px 8px;border-radius:6px;opacity:.7}
+/* режим wireframe: серые блоки без цвета и картинок */
+body.wf{--brand:#555;--brand2:#eee;--bg:#fff;font-family:"Comic Sans MS","Segoe Print",cursive}
+body.wf .card,body.wf .offer,body.wf .steps div{border:2px dashed #999;border-radius:4px}
+body.wf .btn{background:#ddd;color:#333;border:2px solid #777}
+body.wf .num,body.wf .res b{color:#333}
+@media(max-width:820px){.hero,.filters,.grid3{grid-template-columns:1fr}.offer{grid-template-columns:1fr 1fr}nav{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="logo" href="#home">Чистый<span>процент</span></a>
+  <nav id="nav">
+    <a href="#catalog">Вклады и счета</a>
+    <a href="#calc">Калькулятор</a>
+    <a href="#compare">Сравнение</a>
+    <a href="#guide">Гид по налогу</a>
+    <a href="#alerts">Уведомления</a>
+  </nav>
+  <div class="spacer"></div>
+  <a class="btn ghost" href="#alerts">Войти</a>
+</div></header>
+
+<main class="wrap">
+
+<!-- ГЛАВНАЯ -->
+<section class="page" id="home">
+  <div class="hero">
+    <div>
+      <h1>Сколько вы реально заработаете на вкладе</h1>
+      <p class="sub">Сравниваем вклады и накопительные счета по доходу после налога и инфляции, а не по ставке из рекламы.</p>
+      <div class="steps">
+        <div><b>1</b>Укажите сумму и срок</div>
+        <div><b>2</b>Посмотрите чистый доход по 40+ предложениям</div>
+        <div><b>3</b>Откройте вклад на сайте банка</div>
+      </div>
+      <h2>Лучшее на сегодня</h2>
+      <div class="card" style="padding:0" id="topOffers"></div>
+      <p class="note">Демо-данные прототипа. Ставки условные, банки вымышленные.</p>
+    </div>
+    <div class="card">
+      <h2>Быстрый расчёт</h2>
+      <div class="field"><label>Сумма, ₽</label><input id="qAmount" value="500000"></div>
+      <div class="row">
+        <div class="field"><label>Срок, мес.</label><select id="qMonths"><option>3</option><option>6</option><option selected>12</option><option>24</option></select></div>
+        <div class="field"><label>Ставка, %</label><input id="qRate" value="14.5"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="qCap" checked> Ежемесячная капитализация</label>
+      <div class="res" id="qRes"></div>
+      <p style="margin-top:14px"><a class="btn" href="#catalog">Подобрать вклад</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- КАТАЛОГ -->
+<section class="page" id="catalog">
+  <h1>Вклады и накопительные счета</h1>
+  <div class="row" style="align-items:center;margin-bottom:18px"><p class="sub" style="margin:0">Найдено предложений: <b id="cnt"></b></p><div class="field" style="margin:0;max-width:330px"><select id="fSort"><option value="net">Сначала с большим чистым доходом</option><option value="rate">Сначала с большей ставкой</option></select></div></div>
+  <div class="filters">
+    <div class="card">
+      <div class="field"><label>Сумма, ₽</label><input id="fAmount" value="300000"></div>
+      <div class="field"><label>Срок, мес.</label><select id="fMonths"><option>3</option><option selected>6</option><option>12</option></select></div>
+      <div class="field"><label>Тип продукта</label><select id="fType"><option value="all">Все</option><option value="dep">Вклад</option><option value="acc">Накопительный счёт</option></select></div>
+      <label class="check"><input type="checkbox" id="fWithdraw"> Можно снимать</label>
+      <label class="check"><input type="checkbox" id="fNoCond" checked> Без доп. условий</label>
+      <div class="field"><label>Сколько процентов вы уже получили в других банках в этом году, ₽</label><input id="fOther" value="0"><div class="small">Нужно, чтобы правильно посчитать налог. Не знаете — оставьте 0.</div></div>
+      <p class="note">Учитываем налог: лимит 2026 г. — 160 000 ₽ процентов без НДФЛ.</p>
+    </div>
+    <div class="card" style="padding:0" id="list"></div>
+  </div>
+</section>
+
+<!-- КАРТОЧКА -->
+<section class="page" id="offer">
+  <p class="small"><a href="#catalog">← к списку</a></p>
+  <div class="hero">
+    <div class="card" id="offerCard"></div>
+    <div class="card">
+      <h2>Расчёт для вас</h2>
+      <div id="offerCalc"></div>
+      <p style="margin-top:14px"><a class="btn" id="goBank" href="#">Открыть на сайте банка</a></p>
+      <p class="note">Переход по ссылке партнёра. Условия проверяйте на сайте банка.</p>
+    </div>
+  </div>
+</section>
+
+<!-- КАЛЬКУЛЯТОР -->
+<section class="page" id="calc">
+  <h1>Калькулятор чистой доходности</h1>
+  <p class="sub">Доход по вкладу после НДФЛ и с поправкой на инфляцию</p>
+  <div class="hero">
+    <div class="card">
+      <div class="row">
+        <div class="field"><label>Сумма, ₽</label><input id="cAmount" value="500000"></div>
+        <div class="field"><label>Срок, мес.</label><input id="cMonths" value="12"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>Ставка, % годовых</label><input id="cRate" value="14.5"></div>
+        <div class="field"><label>Инфляция, % в год</label><input id="cInfl" value="6.8"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>Макс. ключевая ставка года, %</label><input id="cKey" value="16"></div>
+        <div class="field"><label>Проценты по другим вкладам, ₽</label><input id="cOther" value="0"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="cCap" checked> Ежемесячная капитализация</label>
+      <p class="note" id="cErr" style="color:var(--warn)"></p>
+    </div>
+    <div class="card"><h2>Результат</h2><div id="cRes"></div></div>
+  </div>
+</section>
+
+<!-- СРАВНЕНИЕ -->
+<section class="page" id="compare">
+  <h1>Сравнение предложений</h1>
+  <p class="sub">300 000 ₽ на 6 месяцев</p>
+  <div class="card"><table class="cmp" id="cmpTable"></table></div>
+</section>
+
+<!-- ГИД -->
+<section class="page" id="guide">
+  <h1>Налог на проценты: как считать</h1>
+  <div class="grid3">
+    <div class="card"><h2>Лимит</h2><p>1 000 000 ₽ × максимальная ключевая ставка на 1-е число месяцев года. Для 2025 года — 210 000 ₽, для 2026 года — 160 000 ₽.</p></div>
+    <div class="card"><h2>Ставка</h2><p>13 % с превышения лимита, 15 % с части дохода свыше 2,4 млн ₽.</p></div>
+    <div class="card"><h2>Когда платить</h2><p>До 1 декабря следующего года по уведомлению из ФНС. Банк налог не удерживает.</p></div>
+  </div>
+</section>
+
+<!-- УВЕДОМЛЕНИЯ -->
+<section class="page" id="alerts">
+  <h1>Уведомления об изменении ставок</h1>
+  <p class="sub">Сообщим, когда появится вклад выгоднее вашего или ваш вклад закончится</p>
+  <div class="hero">
+    <div class="card">
+      <div class="field"><label>E-mail или Telegram</label><input value="@username"></div>
+      <div class="row">
+        <div class="field"><label>Сумма, ₽</label><input value="300000"></div>
+        <div class="field"><label>Дата окончания текущего вклада</label><input value="15.03.2027"></div>
+      </div>
+      <label class="check"><input type="checkbox" checked> Сообщать о ставках выше моей на 0,5 п.п.</label>
+      <a class="btn" href="#home">Подписаться</a>
+    </div>
+    <div class="card"><h2>Как это работает</h2><p class="small">Раз в сутки сервис сверяет ставки банков с вашим вкладом. Письмо приходит, только если разница в чистом доходе больше 1 000 ₽ за срок.</p></div>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap">© 2026 «Чистый процент», учебный прототип. Не является финансовой рекомендацией.</div></footer>
+<div class="badge">прототип v0.4</div>
+
+<script src="calc.js"></script>
+<script>
+const OFFERS=[
+ {id:1,bank:'Банк Север',name:'Вклад «Надёжный»',type:'dep',rate:{3:16.0,6:15.2,12:14.5},withdraw:false,cond:false,cap:true},
+ {id:2,bank:'Дельта Банк',name:'Накопительный счёт «Гибкий»',type:'acc',rate:{3:15.5,6:15.5,12:15.5},withdraw:true,cond:true,cap:true,note:'15,5 % первые 2 мес., далее 10 %'},
+ {id:3,bank:'Банк Кедр',name:'Вклад «Сезонный»',type:'dep',rate:{3:15.0,6:15.4,12:14.0},withdraw:false,cond:false,cap:false},
+ {id:4,bank:'Онлайн Банк',name:'Вклад «Онлайн»',type:'dep',rate:{3:14.8,6:14.9,12:14.2},withdraw:false,cond:false,cap:true},
+ {id:5,bank:'Банк Обь',name:'Накопительный счёт',type:'acc',rate:{3:13.0,6:13.0,12:13.0},withdraw:true,cond:false,cap:true},
+ {id:6,bank:'Региональный',name:'Вклад «Премьер»',type:'dep',rate:{3:15.8,6:15.0,12:13.8},withdraw:false,cond:true,cap:false,note:'Нужна подписка на пакет услуг'}
+];
+const fmt=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
+const pct=n=>(n*100).toFixed(2).replace('.',',')+' %';
+const $=id=>document.getElementById(id);
+function effRate(o,m){ // для счёта с промо-ставкой считаем среднюю ставку
+  if(o.id===2) return (15.5*Math.min(2,m)+10*Math.max(0,m-2))/m/100;
+  return o.rate[m]/100;}
+function calcOffer(o,amount,months,other){
+  return calculate({amount,rate:effRate(o,months),months,capitalization:o.cap,otherIncome:other,maxKeyRate:.16,inflation:.068});}
+function renderQuick(){
+  const r=calculate({amount:+$('qAmount').value,rate:+$('qRate').value/100,months:+$('qMonths').value,capitalization:$('qCap').checked,otherIncome:0,maxKeyRate:.16,inflation:.068});
+  $('qRes').innerHTML=`<div class="small">Чистый доход</div><b>${fmt(r.net)}</b>
+  <div class="kv"><span>Начислено процентов</span><span>${fmt(r.gross)}</span></div>
+  <div class="kv"><span>НДФЛ</span><span>${fmt(r.tax)}</span></div>
+  <div class="kv"><span>Реальная доходность</span><span>${pct(r.realRate)}</span></div>`;}
+function offerRow(o,r,months){
+  return `<div class="offer"><div><div class="bank">${o.bank}</div><div class="small">${o.name}</div>
+   <div>${o.type==='acc'?'<span class="tag">счёт</span>':'<span class="tag">вклад</span>'}${o.withdraw?'<span class="tag g">снятие</span>':''}${o.cond?'<span class="tag">есть условия</span>':''}${o.note&&o.type==='acc'?'<span class="tag" style="background:#fef0c7;color:#b54708">ставка снизится</span>':''}</div></div>
+   <div><div class="small">Ставка</div><div class="num">${(effRate(o,months)*100).toFixed(1).replace('.',',')} %</div></div>
+   <div><div class="small">Чистый доход</div><div class="num">${fmt(r.net)}</div></div>
+   <div><div class="small" title="Доходность после налога за вычетом инфляции 6,8 %">Реальная ⓘ</div><div class="num">${pct(r.realRate)}</div></div>
+   <a class="btn" href="#offer" onclick="sel=${o.id}">Подробнее</a></div>`;}
+let sel=1;
+function renderTop(){
+  const rows=OFFERS.filter(o=>!o.cond).map(o=>({o,r:calcOffer(o,300000,6,0)})).sort((a,b)=>b.r.net-a.r.net).slice(0,3);
+  $('topOffers').innerHTML=rows.map(x=>offerRow(x.o,x.r,6)).join('');}
+function renderList(){
+  const a=+$('fAmount').value,m=+$('fMonths').value,t=$('fType').value,other=+$('fOther').value;
+  let rows=OFFERS.filter(o=>(t==='all'||o.type===t)&&(!$('fWithdraw').checked||o.withdraw)&&(!$('fNoCond').checked||!o.cond))
+    .map(o=>({o,r:calcOffer(o,a,m,other)})).sort((x,y)=>$('fSort').value==='rate'?effRate(y.o,m)-effRate(x.o,m):y.r.net-x.r.net);
+  $('cnt').textContent=rows.length;
+  $('list').innerHTML=rows.length?rows.map(x=>offerRow(x.o,x.r,m)).join(''):'<p style="padding:20px">Нет предложений под эти условия. Снимите один из фильтров.</p>';}
+function renderOffer(){
+  const o=OFFERS.find(x=>x.id===sel),r=calcOffer(o,300000,6,0);
+  $('offerCard').innerHTML=`<p class="small">${o.bank}</p><h1>${o.name}</h1>
+   <p>${o.type==='acc'?'Накопительный счёт':'Срочный вклад'}${o.cap?', капитализация ежемесячно':', выплата процентов в конце срока'}</p>
+   <table class="cmp"><tr><th>Срок</th><th>3 мес.</th><th>6 мес.</th><th>12 мес.</th></tr>
+   <tr><td>Ставка, %</td><td>${o.rate[3]}</td><td>${o.rate[6]}</td><td>${o.rate[12]}</td></tr></table>
+   ${o.note?`<p class="note">${o.note}</p>`:''}`;
+  $('offerCalc').innerHTML=`<div class="res"><div class="small">300 000 ₽ на 6 мес., чистый доход</div><b>${fmt(r.net)}</b>
+   <div class="kv"><span>НДФЛ</span><span>${fmt(r.tax)}</span></div><div class="kv"><span>Реальная доходность</span><span>${pct(r.realRate)}</span></div></div>`;
+  $('goBank').href='#offer';}
+function renderCalc(){
+  try{
+    const r=calculate({amount:+$('cAmount').value,rate:+$('cRate').value/100,months:+$('cMonths').value,capitalization:$('cCap').checked,
+      otherIncome:+$('cOther').value,maxKeyRate:+$('cKey').value/100,inflation:+$('cInfl').value/100});
+    $('cErr').textContent='';
+    $('cRes').innerHTML=`<div class="res"><div class="small">Чистый доход</div><b>${fmt(r.net)}</b>
+     <div class="kv"><span>Проценты до налога</span><span>${fmt(r.gross)}</span></div>
+     <div class="kv"><span>Необлагаемый лимит</span><span>${fmt(taxFreeLimit(+$('cKey').value/100))}</span></div>
+     <div class="kv"><span>НДФЛ к уплате</span><span>${fmt(r.tax)}</span></div>
+     <div class="kv"><span>Чистая доходность, годовых</span><span>${pct(r.netRate)}</span></div>
+     <div class="kv"><span>Реальная доходность</span><span>${pct(r.realRate)}</span></div></div>`;
+  }catch(e){$('cErr').textContent=e.message;}}
+function renderCompare(){
+  const ids=[1,3,4];const rows=ids.map(i=>OFFERS.find(o=>o.id===i));
+  const rs=rows.map(o=>calcOffer(o,300000,6,0));
+  $('cmpTable').innerHTML=`<tr><th></th>${rows.map(o=>`<th>${o.bank}<div class="small">${o.name}</div></th>`).join('')}</tr>
+  <tr><td>Ставка</td>${rows.map(o=>`<td>${o.rate[6]} %</td>`).join('')}</tr>
+  <tr><td>Капитализация</td>${rows.map(o=>`<td>${o.cap?'ежемесячно':'нет'}</td>`).join('')}</tr>
+  <tr><td>Чистый доход</td>${rs.map(r=>`<td><b>${fmt(r.net)}</b></td>`).join('')}</tr>
+  <tr><td>Реальная доходность</td>${rs.map(r=>`<td>${pct(r.realRate)}</td>`).join('')}</tr>`;}
+function route(){
+  const id=(location.hash||'#home').slice(1).split('?')[0];
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));
+  if(id==='offer')renderOffer();if(id==='compare')renderCompare();window.scrollTo(0,0);}
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',()=>{renderQuick();renderList();renderCalc();}));
+if(new URLSearchParams(location.search).get('wf'))document.body.classList.add('wf');
+renderQuick();renderTop();renderList();renderCalc();route();
+window.addEventListener('hashchange',route);
+</script>
+</body>
+</html>
