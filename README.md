@@ -47,3 +47,7 @@
 
 Аналитик и руководитель проекта, дизайнер,
 frontend- и backend-разработчики, тестировщик.
+
+## Макеты
+
+Wireframe и UI-макеты в Figma: https://www.figma.com/design/2xLfuoeMSmq18I9eVM4JsW (исходники SVG в docs/figma).
