@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Чистый процент — прототип</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#1d2433;--muted:#667085;--line:#e3e7ee;--bg:#f6f7fb;--brand:#14794f;--brand2:#e8f5ee;--warn:#b54708;--card:#fff}
 *{box-sizing:border-box}
@@ -59,7 +61,76 @@ body.wf{--brand:#555;--brand2:#eee;--bg:#fff;font-family:"Comic Sans MS","Segoe 
 body.wf .card,body.wf .offer,body.wf .steps div{border:2px dashed #999;border-radius:4px}
 body.wf .btn{background:#ddd;color:#333;border:2px solid #777}
 body.wf .num,body.wf .res b{color:#333}
-@media(max-width:820px){.hero,.filters,.grid3{grid-template-columns:1fr}.offer{grid-template-columns:1fr 1fr}nav{display:none}}
+@media(max-width:820px){h1{font-size:24px}.hero,.filters,.grid3{grid-template-columns:1fr}.offer{grid-template-columns:1fr 1fr}nav{display:none}}
+
+/* ===== v0.5: оформление ===== */
+:root{--ink:#111a24;--muted:#5d6b7a;--line:#dde5e1;--bg:#f2f6f4;--brand:#0b6b45;--brand-2:#14b37a;--mint:#c9f2df;--brand2:#e6f6ee;--warn:#b25e00;--card:#ffffff;
+ --grad:linear-gradient(120deg,#0b6b45 0%,#109f6a 55%,#19c38a 100%);--shadow:0 1px 2px rgba(16,40,30,.06),0 8px 24px -12px rgba(16,40,30,.18);--ease:cubic-bezier(.2,.8,.2,1)}
+body{font-family:"Manrope","Segoe UI",Roboto,Arial,sans-serif;font-size:15px;background:
+ radial-gradient(900px 520px at 88% -8%,rgba(25,195,138,.18),transparent 60%),
+ radial-gradient(700px 480px at -6% 18%,rgba(11,107,69,.10),transparent 60%),var(--bg);background-attachment:fixed;-webkit-font-smoothing:antialiased}
+h1,.res b,.disp{font-family:"Unbounded","Manrope",sans-serif;letter-spacing:-.01em}
+h1{font-size:34px;font-weight:500;line-height:1.15}
+h2{font-size:19px;font-weight:700}
+.num,.res b,.kv span:last-child{font-variant-numeric:tabular-nums}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.72);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid rgba(221,229,225,.8)}
+.logo{font-family:"Unbounded",sans-serif;font-weight:600;font-size:18px;letter-spacing:-.02em}
+.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav a{position:relative;font-weight:600;color:#34424f;padding:6px 0}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+nav a:hover::after,nav a.active::after{transform:scaleX(1)}
+nav a.active{color:var(--brand)}
+.btn{position:relative;overflow:hidden;background:var(--grad);border-radius:10px;padding:11px 18px;box-shadow:0 6px 18px -8px rgba(11,107,69,.65);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.btn::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .6s var(--ease)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px -10px rgba(11,107,69,.75)}
+.btn:hover::before{left:120%}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.ghost{background:rgba(255,255,255,.6);box-shadow:none;border:1px solid rgba(11,107,69,.35)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(20,179,122,.45);outline-offset:2px}
+.card{border-radius:16px;border:1px solid rgba(221,229,225,.9);box-shadow:var(--shadow);transition:box-shadow .3s var(--ease),transform .3s var(--ease)}
+.field input,.field select{border-radius:10px;background:#fbfdfc;transition:border-color .2s,box-shadow .2s;font-family:inherit}
+.field input:focus,.field select:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 4px rgba(20,179,122,.15);background:#fff}
+input[type=checkbox]{accent-color:var(--brand);width:16px;height:16px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--brand);background:rgba(255,255,255,.7);border:1px solid rgba(11,107,69,.18);padding:5px 10px;border-radius:999px;margin-bottom:14px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--brand-2);box-shadow:0 0 0 0 rgba(20,179,122,.6);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(20,179,122,0)}100%{box-shadow:0 0 0 0 rgba(20,179,122,0)}}
+.hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.steps div{position:relative;border-radius:14px;background:rgba(255,255,255,.75);transition:transform .3s var(--ease),border-color .3s}
+.steps div:hover{transform:translateY(-3px);border-color:rgba(20,179,122,.5)}
+.steps b{font-family:"Unbounded",sans-serif;font-size:14px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--grad);margin-bottom:8px}
+.res{position:relative;overflow:hidden;color:#eafff5;border-radius:14px;padding:18px;background:radial-gradient(400px 200px at 100% 0%,rgba(25,195,138,.55),transparent 70%),linear-gradient(150deg,#0a3d2c,#0b5d3d 60%,#0d7a50)}
+.res .small{color:rgba(234,255,245,.72)}
+.res b{display:block;font-size:30px;font-weight:600;margin:2px 0 12px;color:#fff}
+.res .kv{border-bottom:1px dashed rgba(234,255,245,.22)}
+.bite{display:flex;height:10px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.12);margin:4px 0 8px}
+.bite span{display:block;height:100%;width:0;transition:width .9s var(--ease)}
+.bite .s-real{background:linear-gradient(90deg,#7ff0c2,#d8ffe9)}
+.bite .s-infl{background:repeating-linear-gradient(135deg,rgba(255,214,120,.9) 0 4px,rgba(255,214,120,.45) 4px 8px)}
+.bite .s-tax{background:repeating-linear-gradient(135deg,rgba(255,130,110,.95) 0 4px,rgba(255,130,110,.5) 4px 8px)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:rgba(234,255,245,.8);margin-bottom:10px}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:0}
+.offer{position:relative;transition:background .25s var(--ease)}
+.offer::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--grad);transform:scaleY(0);transition:transform .3s var(--ease)}
+.offer:hover{background:linear-gradient(90deg,rgba(201,242,223,.35),transparent 70%)}
+.offer:hover::before{transform:scaleY(1)}
+.offer.best .bank::before{content:"Лучший доход";display:table;white-space:nowrap;margin-bottom:5px;font-size:10px;font-weight:700;letter-spacing:.02em;color:#fff;background:var(--grad);padding:2px 8px;border-radius:999px}
+.num{font-size:19px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.tag{border-radius:999px;font-weight:600}
+.reveal{opacity:0;transform:translateY(10px);animation:rise .6s var(--ease) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.page.on{animation:pageIn .45s var(--ease)}
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+table.cmp th{background:rgba(242,246,244,.8)}
+footer{background:rgba(255,255,255,.6)}
+.badge{background:#0a3d2c}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+body.wf{background:#fff;font-family:"Comic Sans MS","Segoe Print",cursive}
+body.wf h1,body.wf .res b,body.wf .num,body.wf .logo{font-family:inherit}
+body.wf .hl,body.wf .logo span{background:none;color:inherit}
+body.wf .res{background:#eee;color:#333}body.wf .res .small,body.wf .res b,body.wf .legend{color:#333}
+body.wf .btn{background:#ddd;box-shadow:none}body.wf .btn::before,body.wf .eyebrow i{display:none}
+body.wf .card{box-shadow:none}body.wf header{position:static;background:#fff}
+body.wf .bite span{background:#999!important}body.wf .steps b{background:#777}
 </style>
 </head>
 <body>
@@ -79,10 +150,11 @@ body.wf .num,body.wf .res b{color:#333}
 <main class="wrap">
 
 <!-- ГЛАВНАЯ -->
-<section class="page" id="home">
+<section class="page" id="p-home">
   <div class="hero">
     <div>
-      <h1>Сколько вы реально заработаете на вкладе</h1>
+      <div class="eyebrow"><i></i>Учитываем НДФЛ 2026 года: лимит 160 000 ₽</div>
+      <h1>Сколько вы <span class="hl">реально</span> заработаете на вкладе</h1>
       <p class="sub">Сравниваем вклады и накопительные счета по доходу после налога и инфляции, а не по ставке из рекламы.</p>
       <div class="steps">
         <div><b>1</b>Укажите сумму и срок</div>
@@ -108,7 +180,7 @@ body.wf .num,body.wf .res b{color:#333}
 </section>
 
 <!-- КАТАЛОГ -->
-<section class="page" id="catalog">
+<section class="page" id="p-catalog">
   <h1>Вклады и накопительные счета</h1>
   <div class="row" style="align-items:center;margin-bottom:18px"><p class="sub" style="margin:0">Найдено предложений: <b id="cnt"></b></p><div class="field" style="margin:0;max-width:330px"><select id="fSort"><option value="net">Сначала с большим чистым доходом</option><option value="rate">Сначала с большей ставкой</option></select></div></div>
   <div class="filters">
@@ -126,7 +198,7 @@ body.wf .num,body.wf .res b{color:#333}
 </section>
 
 <!-- КАРТОЧКА -->
-<section class="page" id="offer">
+<section class="page" id="p-offer">
   <p class="small"><a href="#catalog">← к списку</a></p>
   <div class="hero">
     <div class="card" id="offerCard"></div>
@@ -140,7 +212,7 @@ body.wf .num,body.wf .res b{color:#333}
 </section>
 
 <!-- КАЛЬКУЛЯТОР -->
-<section class="page" id="calc">
+<section class="page" id="p-calc">
   <h1>Калькулятор чистой доходности</h1>
   <p class="sub">Доход по вкладу после НДФЛ и с поправкой на инфляцию</p>
   <div class="hero">
@@ -165,14 +237,14 @@ body.wf .num,body.wf .res b{color:#333}
 </section>
 
 <!-- СРАВНЕНИЕ -->
-<section class="page" id="compare">
+<section class="page" id="p-compare">
   <h1>Сравнение предложений</h1>
   <p class="sub">300 000 ₽ на 6 месяцев</p>
   <div class="card"><table class="cmp" id="cmpTable"></table></div>
 </section>
 
 <!-- ГИД -->
-<section class="page" id="guide">
+<section class="page" id="p-guide">
   <h1>Налог на проценты: как считать</h1>
   <div class="grid3">
     <div class="card"><h2>Лимит</h2><p>1 000 000 ₽ × максимальная ключевая ставка на 1-е число месяцев года. Для 2025 года — 210 000 ₽, для 2026 года — 160 000 ₽.</p></div>
@@ -182,7 +254,7 @@ body.wf .num,body.wf .res b{color:#333}
 </section>
 
 <!-- УВЕДОМЛЕНИЯ -->
-<section class="page" id="alerts">
+<section class="page" id="p-alerts">
   <h1>Уведомления об изменении ставок</h1>
   <p class="sub">Сообщим, когда появится вклад выгоднее вашего или ваш вклад закончится</p>
   <div class="hero">
@@ -201,7 +273,7 @@ body.wf .num,body.wf .res b{color:#333}
 
 </main>
 <footer><div class="wrap">© 2026 «Чистый процент», учебный прототип. Не является финансовой рекомендацией.</div></footer>
-<div class="badge">прототип v0.4</div>
+<div class="badge">прототип v0.5</div>
 
 <script src="calc.js"></script>
 <script>
@@ -221,14 +293,24 @@ function effRate(o,m){ // для счёта с промо-ставкой счи�
   return o.rate[m]/100;}
 function calcOffer(o,amount,months,other){
   return calculate({amount,rate:effRate(o,months),months,capitalization:o.cap,otherIncome:other,maxKeyRate:.16,inflation:.068});}
+const LAST={};
+function countUp(box){box.querySelectorAll('[data-to]').forEach(el=>{const to=+el.dataset.to,key=box.id+(el.dataset.k||''),from=LAST[key]??0;LAST[key]=to;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||from===to){el.textContent=fmt(to);return;}
+  const t0=performance.now(),d=700;const step=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*e);if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>box.querySelectorAll('.bite span').forEach(sp=>sp.style.width=sp.dataset.w+'%')));}
+function bite(r,amount,months,infl){const g=Math.max(r.gross,1),il=Math.min(amount*infl*months/12,Math.max(0,r.gross-r.tax)),real=Math.max(0,r.gross-r.tax-il);
+  const w=v=>(v/g*100).toFixed(1);
+  return `<div class="bite" title="Из начисленных процентов: сколько остаётся вам, сколько съедает инфляция и сколько уходит в налог"><span class="s-real" data-w="${w(real)}"></span><span class="s-infl" data-w="${w(il)}"></span><span class="s-tax" data-w="${w(r.tax)}"></span></div>
+  <div class="legend"><span><i style="background:#9ff3cf"></i>остаётся с учётом инфляции</span><span><i style="background:#ffd678"></i>съедает инфляция</span><span><i style="background:#ff826e"></i>НДФЛ</span></div>`;}
 function renderQuick(){
   const r=calculate({amount:+$('qAmount').value,rate:+$('qRate').value/100,months:+$('qMonths').value,capitalization:$('qCap').checked,otherIncome:0,maxKeyRate:.16,inflation:.068});
-  $('qRes').innerHTML=`<div class="small">Чистый доход</div><b>${fmt(r.net)}</b>
+  const a=+$('qAmount').value,m=+$('qMonths').value;
+  $('qRes').innerHTML=`<div class="small">Чистый доход за ${m} мес.</div><b data-to="${r.net}">${fmt(r.net)}</b>${bite(r,a,m,.068)}
   <div class="kv"><span>Начислено процентов</span><span>${fmt(r.gross)}</span></div>
   <div class="kv"><span>НДФЛ</span><span>${fmt(r.tax)}</span></div>
-  <div class="kv"><span>Реальная доходность</span><span>${pct(r.realRate)}</span></div>`;}
-function offerRow(o,r,months){
-  return `<div class="offer"><div><div class="bank">${o.bank}</div><div class="small">${o.name}</div>
+  <div class="kv"><span>Реальная доходность</span><span>${pct(r.realRate)}</span></div>`;countUp($('qRes'));}
+function offerRow(o,r,months,i=0){
+  return `<div class="offer reveal${i===0?' best':''}" style="animation-delay:${i*70}ms"><div><div class="bank">${o.bank}</div><div class="small">${o.name}</div>
    <div>${o.type==='acc'?'<span class="tag">счёт</span>':'<span class="tag">вклад</span>'}${o.withdraw?'<span class="tag g">снятие</span>':''}${o.cond?'<span class="tag">есть условия</span>':''}${o.note&&o.type==='acc'?'<span class="tag" style="background:#fef0c7;color:#b54708">ставка снизится</span>':''}</div></div>
    <div><div class="small">Ставка</div><div class="num">${(effRate(o,months)*100).toFixed(1).replace('.',',')} %</div></div>
    <div><div class="small">Чистый доход</div><div class="num">${fmt(r.net)}</div></div>
@@ -237,13 +319,13 @@ function offerRow(o,r,months){
 let sel=1;
 function renderTop(){
   const rows=OFFERS.filter(o=>!o.cond).map(o=>({o,r:calcOffer(o,300000,6,0)})).sort((a,b)=>b.r.net-a.r.net).slice(0,3);
-  $('topOffers').innerHTML=rows.map(x=>offerRow(x.o,x.r,6)).join('');}
+  $('topOffers').innerHTML=rows.map((x,i)=>offerRow(x.o,x.r,6,i)).join('');}
 function renderList(){
   const a=+$('fAmount').value,m=+$('fMonths').value,t=$('fType').value,other=+$('fOther').value;
   let rows=OFFERS.filter(o=>(t==='all'||o.type===t)&&(!$('fWithdraw').checked||o.withdraw)&&(!$('fNoCond').checked||!o.cond))
     .map(o=>({o,r:calcOffer(o,a,m,other)})).sort((x,y)=>$('fSort').value==='rate'?effRate(y.o,m)-effRate(x.o,m):y.r.net-x.r.net);
   $('cnt').textContent=rows.length;
-  $('list').innerHTML=rows.length?rows.map(x=>offerRow(x.o,x.r,m)).join(''):'<p style="padding:20px">Нет предложений под эти условия. Снимите один из фильтров.</p>';}
+  $('list').innerHTML=rows.length?rows.map((x,i)=>offerRow(x.o,x.r,m,$('fSort').value==='net'?i:i+1)).join(''):'<p style="padding:20px">Нет предложений под эти условия. Снимите один из фильтров.</p>';}
 function renderOffer(){
   const o=OFFERS.find(x=>x.id===sel),r=calcOffer(o,300000,6,0);
   $('offerCard').innerHTML=`<p class="small">${o.bank}</p><h1>${o.name}</h1>
@@ -251,20 +333,20 @@ function renderOffer(){
    <table class="cmp"><tr><th>Срок</th><th>3 мес.</th><th>6 мес.</th><th>12 мес.</th></tr>
    <tr><td>Ставка, %</td><td>${o.rate[3]}</td><td>${o.rate[6]}</td><td>${o.rate[12]}</td></tr></table>
    ${o.note?`<p class="note">${o.note}</p>`:''}`;
-  $('offerCalc').innerHTML=`<div class="res"><div class="small">300 000 ₽ на 6 мес., чистый доход</div><b>${fmt(r.net)}</b>
+  $('offerCalc').innerHTML=`<div class="res"><div class="small">300 000 ₽ на 6 мес., чистый доход</div><b data-to="${r.net}">${fmt(r.net)}</b>${bite(r,300000,6,.068)}
    <div class="kv"><span>НДФЛ</span><span>${fmt(r.tax)}</span></div><div class="kv"><span>Реальная доходность</span><span>${pct(r.realRate)}</span></div></div>`;
-  $('goBank').href='#offer';}
+  countUp($('offerCalc'));$('goBank').href='#offer';}
 function renderCalc(){
   try{
     const r=calculate({amount:+$('cAmount').value,rate:+$('cRate').value/100,months:+$('cMonths').value,capitalization:$('cCap').checked,
       otherIncome:+$('cOther').value,maxKeyRate:+$('cKey').value/100,inflation:+$('cInfl').value/100});
     $('cErr').textContent='';
-    $('cRes').innerHTML=`<div class="res"><div class="small">Чистый доход</div><b>${fmt(r.net)}</b>
+    $('cRes').innerHTML=`<div class="res"><div class="small">Чистый доход</div><b data-to="${r.net}">${fmt(r.net)}</b>${bite(r,+$('cAmount').value,+$('cMonths').value,+$('cInfl').value/100)}
      <div class="kv"><span>Проценты до налога</span><span>${fmt(r.gross)}</span></div>
      <div class="kv"><span>Необлагаемый лимит</span><span>${fmt(taxFreeLimit(+$('cKey').value/100))}</span></div>
      <div class="kv"><span>НДФЛ к уплате</span><span>${fmt(r.tax)}</span></div>
      <div class="kv"><span>Чистая доходность, годовых</span><span>${pct(r.netRate)}</span></div>
-     <div class="kv"><span>Реальная доходность</span><span>${pct(r.realRate)}</span></div></div>`;
+     <div class="kv"><span>Реальная доходность</span><span>${pct(r.realRate)}</span></div></div>`;countUp($('cRes'));
   }catch(e){$('cErr').textContent=e.message;}}
 function renderCompare(){
   const ids=[1,3,4];const rows=ids.map(i=>OFFERS.find(o=>o.id===i));
@@ -276,10 +358,10 @@ function renderCompare(){
   <tr><td>Реальная доходность</td>${rs.map(r=>`<td>${pct(r.realRate)}</td>`).join('')}</tr>`;}
 function route(){
   const id=(location.hash||'#home').slice(1).split('?')[0];
-  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));
-  if(id==='offer')renderOffer();if(id==='compare')renderCompare();window.scrollTo(0,0);}
-document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',()=>{renderQuick();renderList();renderCalc();}));
+  if(id==='offer')renderOffer();if(id==='compare')renderCompare();window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0));}
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',()=>{const id=el.closest('.page').id.slice(2);if(id==='home')renderQuick();if(id==='catalog')renderList();if(id==='calc')renderCalc();}));
 if(new URLSearchParams(location.search).get('wf'))document.body.classList.add('wf');
 renderQuick();renderTop();renderList();renderCalc();route();
 window.addEventListener('hashchange',route);
